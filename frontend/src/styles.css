@@ -1,0 +1,10 @@
+/*
+  JobQuench styles. Order matters: tokens, base rules, Bootstrap restyling, then the app's own components.
+  Bootstrap's CSS is imported before this file in main.jsx, so these rules win on equal specificity.
+*/
+@import './styles/tokens.css';
+@import './styles/base.css';
+@import './styles/bootstrap-theme.css';
+@import './styles/shell.css';
+@import './styles/components.css';
+@import './styles/public.css';

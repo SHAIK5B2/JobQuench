@@ -1,0 +1,23 @@
+# MySQL for local development. The backend and frontend are run on the host (see README).
+# Set DB_PASSWORD in your shell (or a .env file next to this file) before starting; no password is hard-coded.
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: jobquench-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD before running docker compose}
+      MYSQL_DATABASE: jobquench_app
+      TZ: UTC
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - jobquench-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+volumes:
+  jobquench-mysql-data:

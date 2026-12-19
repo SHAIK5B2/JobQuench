@@ -1,0 +1,256 @@
+/*
+  JobQuench design tokens.
+
+  Concept: quenching. Hot metal is plunged into water and comes out hardened, and an application moves the same
+  way, from a hot, unresolved submission to a settled offer. That "heat scale" (ember, amber, then the tempering
+  purples and blues of heat-treated steel, and finally quench teal) is
+  the one signature of the interface: it fills the pipeline line, the hero curve and the active-item edge, and it
+  decides the colour of every status.
+
+  Colour checks (run with the dataviz validator): the categorical chart palette passes lightness band, chroma floor,
+  colour-blind separation and the normal-vision floor in both themes; the 7-step funnel ramp passes the ordinal checks.
+  Text pairs were measured with WCAG 2 contrast: body text 14:1+, muted text 5:1+, pill text 6:1+.
+*/
+
+:root {
+  color-scheme: light;
+
+  /* surfaces and ink */
+  --jq-bg: #F3F6F9;
+  --jq-surface: #FFFFFF;
+  --jq-surface-2: #E9EEF3;
+  --jq-surface-3: #DDE5ED;
+  --jq-line: #D3DCE6;
+  --jq-line-strong: #B9C6D4;
+  --jq-input-border: #7A8A9D;
+  --jq-text: #0E2236;
+  --jq-muted: #5A6B7D;
+
+  /* brand: quench teal for every interactive element */
+  --jq-brand: #00788A;
+  --jq-brand-strong: #00697A;
+  --jq-brand-soft: #DDF3F5;
+  --jq-btn-bg: #00788A;
+  --jq-btn-bg-hover: #00697A;
+  --jq-btn-fg: #FFFFFF;
+  --jq-focus: #00788A;
+  --jq-focus-ring: rgba(0, 120, 138, 0.22);
+
+  /* the heat scale */
+  --heat-ember: #E4572E;
+  --heat-amber: #F0A02A;
+  --heat-rose: #D6507A;
+  --heat-violet: #7F5FD0;
+  --heat-steel: #4B7FB8;
+  --heat-quench: #00899B;
+  /* six stops, so that no straight blend between neighbours passes through a muddy grey */
+  --heat-line: linear-gradient(90deg, #E4572E 0%, #F0A02A 26%, #D6507A 46%, #7F5FD0 64%, #4B7FB8 83%, #00899B 100%);
+  --heat-line-v: linear-gradient(180deg, #E4572E 0%, #F0A02A 26%, #D6507A 46%, #7F5FD0 64%, #4B7FB8 83%, #00899B 100%);
+  /* the same scale in its dark-surface colours, for areas that are dark in both themes (rail, hero, closing band) */
+  --heat-line-on-dark: linear-gradient(90deg, #F26B3A 0%, #F5B13D 26%, #EA6A94 46%, #9B7DEA 64%, #6FA0DA 83%, #2BB5C7 100%);
+  --heat-line-v-on-dark: linear-gradient(180deg, #F26B3A 0%, #F5B13D 26%, #EA6A94 46%, #9B7DEA 64%, #6FA0DA 83%, #2BB5C7 100%);
+
+  /* status tones: background, text, mark */
+  --tone-good-bg: #DDF3F5;  --tone-good-fg: #05606E;  --tone-good: #00899B;
+  --tone-wait-bg: #FDF0D2;  --tone-wait-fg: #7A4A00;  --tone-wait: #E8A317;
+  --tone-prog-bg: #E4ECF8;  --tone-prog-fg: #24508F;  --tone-prog: #4B7FB8;
+  --tone-bad-bg:  #FBE3E1;  --tone-bad-fg:  #9C2420;  --tone-bad:  #D6403A;
+  --tone-idle-bg: #E9EDF1;  --tone-idle-fg: #4A5868;  --tone-idle: #8A9AAB;
+  --jq-danger-solid: #B42318;
+  --jq-danger-solid-hover: #9C2420;
+
+  /* chart palette (categorical, validated) and the funnel ramp (ordinal, validated) */
+  --viz-1: #00899B; --viz-2: #F47230; --viz-3: #6A4CE2; --viz-4: #F2A600;
+  --viz-5: #EE7FAC; --viz-6: #008A17; --viz-7: #257DE0; --viz-8: #EC4647;
+  --viz-grid: #E6ECF2;
+  --viz-axis: #C2CED9;
+  --viz-ink-2: #5A6B7D;
+  --stage-1: #5BC4D7; --stage-2: #42AEC1; --stage-3: #2598AB; --stage-4: #008495;
+  --stage-5: #006F81; --stage-6: #005B6C; --stage-7: #004859;
+
+  /* dark navigation rail */
+  --jq-rail-bg: #0B1D30;
+  --jq-rail-text: #C9D6E3;
+  --jq-rail-muted: #8FA3B8;
+  --jq-rail-hover: rgba(255, 255, 255, 0.06);
+  --jq-rail-active: #17344F;
+  --jq-rail-line: rgba(255, 255, 255, 0.09);
+
+  /* type, radii, layers */
+  --font-ui: 'Geist', 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Archivo', 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --shadow-pop: 0 18px 40px -12px rgba(11, 29, 48, 0.32), 0 3px 8px rgba(11, 29, 48, 0.10);
+  --rail-w: 268px;
+  --topbar-h: 64px;
+
+  /* Bootstrap 5.3 variables, mapped to the tokens so every stock component follows the theme */
+  --bs-body-font-family: var(--font-ui);
+  --bs-body-font-size: 0.9375rem;
+  --bs-body-line-height: 1.55;
+  --bs-body-color: #0E2236;
+  --bs-body-color-rgb: 14, 34, 54;
+  --bs-body-bg: #F3F6F9;
+  --bs-body-bg-rgb: 243, 246, 249;
+  --bs-emphasis-color: #0E2236;
+  --bs-emphasis-color-rgb: 14, 34, 54;
+  --bs-secondary-color: #5A6B7D;
+  --bs-secondary-color-rgb: 90, 107, 125;
+  --bs-secondary-bg: #E9EEF3;
+  --bs-secondary-bg-rgb: 233, 238, 243;
+  --bs-tertiary-color: #5A6B7D;
+  --bs-tertiary-bg: #F3F6F9;
+  --bs-tertiary-bg-rgb: 243, 246, 249;
+  --bs-border-color: #D3DCE6;
+  --bs-border-color-translucent: rgba(14, 34, 54, 0.12);
+  --bs-border-radius: 8px;
+  --bs-border-radius-sm: 6px;
+  --bs-border-radius-lg: 12px;
+  --bs-link-color: #00788A;
+  --bs-link-color-rgb: 0, 120, 138;
+  --bs-link-hover-color: #00697A;
+  --bs-link-hover-color-rgb: 0, 105, 122;
+  --bs-code-color: #00697A;
+  --bs-primary: #00788A;
+  --bs-primary-rgb: 0, 120, 138;
+  --bs-primary-bg-subtle: #DDF3F5;
+  --bs-primary-border-subtle: #A6DCE3;
+  --bs-primary-text-emphasis: #05606E;
+  --bs-success: #00788A;
+  --bs-success-rgb: 0, 120, 138;
+  --bs-success-bg-subtle: #DDF3F5;
+  --bs-success-border-subtle: #A6DCE3;
+  --bs-success-text-emphasis: #05606E;
+  --bs-info: #4B7FB8;
+  --bs-info-rgb: 75, 127, 184;
+  --bs-info-bg-subtle: #E4ECF8;
+  --bs-info-border-subtle: #BCD0EA;
+  --bs-info-text-emphasis: #24508F;
+  --bs-warning: #E8A317;
+  --bs-warning-rgb: 232, 163, 23;
+  --bs-warning-bg-subtle: #FDF0D2;
+  --bs-warning-border-subtle: #F4D78F;
+  --bs-warning-text-emphasis: #7A4A00;
+  --bs-danger: #B42318;
+  --bs-danger-rgb: 180, 35, 24;
+  --bs-danger-bg-subtle: #FBE3E1;
+  --bs-danger-border-subtle: #F2B8B3;
+  --bs-danger-text-emphasis: #9C2420;
+  --bs-secondary: #5A6B7D;
+  --bs-secondary-rgb: 90, 107, 125;
+  --bs-light: #E9EEF3;
+  --bs-light-rgb: 233, 238, 243;
+  --bs-dark: #0E2236;
+  --bs-dark-rgb: 14, 34, 54;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --jq-bg: #0A1626;
+  --jq-surface: #0F2033;
+  --jq-surface-2: #152B42;
+  --jq-surface-3: #1C364F;
+  --jq-line: #223A52;
+  --jq-line-strong: #2E4A66;
+  --jq-input-border: #6A8199;
+  --jq-text: #E6EDF5;
+  --jq-muted: #9FB0C3;
+
+  --jq-brand: #4CC3D3;
+  --jq-brand-strong: #7AD6E3;
+  --jq-brand-soft: #0E3A44;
+  --jq-btn-bg: #2BB5C7;
+  --jq-btn-bg-hover: #4CC3D3;
+  --jq-btn-fg: #04202A;
+  --jq-focus: #4CC3D3;
+  --jq-focus-ring: rgba(76, 195, 211, 0.28);
+
+  --heat-ember: #F26B3A;
+  --heat-amber: #F5B13D;
+  --heat-rose: #EA6A94;
+  --heat-violet: #9B7DEA;
+  --heat-steel: #6FA0DA;
+  --heat-quench: #2BB5C7;
+  --heat-line: var(--heat-line-on-dark);
+  --heat-line-v: var(--heat-line-v-on-dark);
+
+  --tone-good-bg: #0E3A44;  --tone-good-fg: #7FD6E2;  --tone-good: #2BB5C7;
+  --tone-wait-bg: #3D2E0B;  --tone-wait-fg: #F4C55E;  --tone-wait: #F5B13D;
+  --tone-prog-bg: #17315A;  --tone-prog-fg: #9DBDF0;  --tone-prog: #6FA0DA;
+  --tone-bad-bg:  #44181A;  --tone-bad-fg:  #F59A95;  --tone-bad:  #F0605A;
+  --tone-idle-bg: #1D2E40;  --tone-idle-fg: #A9B8C8;  --tone-idle: #7C90A5;
+  --jq-danger-solid: #F0605A;
+  --jq-danger-solid-hover: #F58C87;
+
+  --viz-1: #17A8BB; --viz-2: #E76624; --viz-3: #9887EF; --viz-4: #D28E05;
+  --viz-5: #E24D8B; --viz-6: #0AAC23; --viz-7: #338CED; --viz-8: #EB6263;
+  --viz-grid: #1B3248;
+  --viz-axis: #2E4A66;
+  --viz-ink-2: #9FB0C3;
+  --stage-1: #006374; --stage-2: #007889; --stage-3: #0E8D9F; --stage-4: #34A2B5;
+  --stage-5: #4EB9CB; --stage-6: #67CFE2; --stage-7: #7FE6F9;
+
+  --jq-rail-bg: #071220;
+  --jq-rail-text: #C9D6E3;
+  --jq-rail-muted: #8FA3B8;
+  --jq-rail-hover: rgba(255, 255, 255, 0.05);
+  --jq-rail-active: #12283E;
+  --jq-rail-line: rgba(255, 255, 255, 0.08);
+
+  --shadow-pop: 0 18px 44px -10px rgba(0, 0, 0, 0.6), 0 3px 10px rgba(0, 0, 0, 0.35);
+
+  --bs-body-color: #E6EDF5;
+  --bs-body-color-rgb: 230, 237, 245;
+  --bs-body-bg: #0A1626;
+  --bs-body-bg-rgb: 10, 22, 38;
+  --bs-emphasis-color: #FFFFFF;
+  --bs-emphasis-color-rgb: 255, 255, 255;
+  --bs-secondary-color: #9FB0C3;
+  --bs-secondary-color-rgb: 159, 176, 195;
+  --bs-secondary-bg: #152B42;
+  --bs-secondary-bg-rgb: 21, 43, 66;
+  --bs-tertiary-color: #9FB0C3;
+  --bs-tertiary-bg: #0F2033;
+  --bs-tertiary-bg-rgb: 15, 32, 51;
+  --bs-border-color: #223A52;
+  --bs-border-color-translucent: rgba(255, 255, 255, 0.12);
+  --bs-link-color: #4CC3D3;
+  --bs-link-color-rgb: 76, 195, 211;
+  --bs-link-hover-color: #7AD6E3;
+  --bs-link-hover-color-rgb: 122, 214, 227;
+  --bs-code-color: #7AD6E3;
+  --bs-primary: #2BB5C7;
+  --bs-primary-rgb: 43, 181, 199;
+  --bs-primary-bg-subtle: #0E3A44;
+  --bs-primary-border-subtle: #14566A;
+  --bs-primary-text-emphasis: #7FD6E2;
+  --bs-success: #2BB5C7;
+  --bs-success-rgb: 43, 181, 199;
+  --bs-success-bg-subtle: #0E3A44;
+  --bs-success-border-subtle: #14566A;
+  --bs-success-text-emphasis: #7FD6E2;
+  --bs-info: #6FA0DA;
+  --bs-info-rgb: 111, 160, 218;
+  --bs-info-bg-subtle: #17315A;
+  --bs-info-border-subtle: #274A80;
+  --bs-info-text-emphasis: #9DBDF0;
+  --bs-warning: #F5B13D;
+  --bs-warning-rgb: 245, 177, 61;
+  --bs-warning-bg-subtle: #3D2E0B;
+  --bs-warning-border-subtle: #5E4713;
+  --bs-warning-text-emphasis: #F4C55E;
+  --bs-danger: #F0605A;
+  --bs-danger-rgb: 240, 96, 90;
+  --bs-danger-bg-subtle: #44181A;
+  --bs-danger-border-subtle: #6A2629;
+  --bs-danger-text-emphasis: #F59A95;
+  --bs-secondary: #9FB0C3;
+  --bs-secondary-rgb: 159, 176, 195;
+  --bs-light: #152B42;
+  --bs-light-rgb: 21, 43, 66;
+  --bs-dark: #E6EDF5;
+  --bs-dark-rgb: 230, 237, 245;
+}
