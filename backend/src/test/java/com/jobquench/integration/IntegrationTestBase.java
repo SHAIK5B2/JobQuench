@@ -2,15 +2,20 @@ package com.jobquench.integration;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.lowagie.text.Document;
+import com.lowagie.text.Paragraph;
+import com.lowagie.text.pdf.PdfWriter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
+import java.io.ByteArrayOutputStream;
 import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -96,6 +101,24 @@ public abstract class IntegrationTestBase {
         mvc.perform(withBody(put("/api/students/me"), token, map("fullName", "Test Student", "registrationNumber", unique("R"),
                 "departmentId", firstDepartmentId(), "degree", "B.E", "graduationYear", 2026, "cgpa", cgpa, "backlogCount", backlogs,
                 "skills", skillInputs))).andExpect(status().isOk());
+
+        JsonNode student = read(mvc.perform(auth(get("/api/students/me"), token)).andExpect(status().isOk()).andReturn());
+        long studentId = student.get("id").asLong();
+
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        Document document = new Document();
+        PdfWriter.getInstance(document, out);
+        document.open();
+        document.add(new Paragraph("Test Student"));
+        document.add(new Paragraph("Education 2021 - 2025"));
+        document.add(new Paragraph("Skills Java Spring Boot SQL"));
+        document.close();
+
+        MockMultipartFile resume = new MockMultipartFile("file", "resume.pdf", "application/pdf", out.toByteArray());
+        mvc.perform(multipart("/api/students/" + studentId + "/resume")
+                        .file(resume)
+                        .header("Authorization", "Bearer " + token))
+                .andExpect(status().isCreated());
     }
 
     protected long createApprovedCompany(String officerToken, String companyName, String recruiterToken) throws Exception {

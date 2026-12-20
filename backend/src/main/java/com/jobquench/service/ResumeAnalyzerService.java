@@ -251,6 +251,7 @@ public class ResumeAnalyzerService {
 
     private static boolean isPhoneLength(String s) {
         int digits = (int) s.chars().filter(Character::isDigit).count();
+        if (Pattern.compile("(?:19|20)\\d{2}").matcher(s).find()) return false;
         return digits >= 10 && digits <= 13;
     }
 
